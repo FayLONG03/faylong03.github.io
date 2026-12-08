@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yufei (Fay) Long</title>
+<meta name="claude:search" content="A single-page academic homepage for a computer science graduate student, in the style of a GitHub Pages personal site. Sections cover a short bio, news, publications, and a personal section with a photo gallery for rock climbing. Clean serif headings on a warm off-white page with blue accents and a dark mode.">
+
+<meta name="description" content="Yufei (Fay) Long — M.S.E. student in Computer Science at Johns Hopkins University. Research in trustworthy LLMs, agentic AI for science, and representation learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbfaf7; --fg:#1d1d1f; --muted:#5f6368; --rule:#e4e1da;
+    --accent:#1f4e8c; --accent-soft:#e8eef7; --chip:#f1efe9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141517; --fg:#e8e6e1; --muted:#9a9a9f; --rule:#2c2d31;
+           --accent:#8db4ef; --accent-soft:#1d2836; --chip:#202125; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+
+  nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);
+      backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+  nav .inner{max-width:880px;margin:0 auto;padding:.7rem 1.5rem;display:flex;
+             justify-content:space-between;align-items:center;gap:1rem}
+  nav .brand{font-family:Newsreader,Georgia,serif;font-size:1.15rem;font-weight:600;color:var(--fg)}
+  nav ul{list-style:none;display:flex;gap:1.2rem;margin:0;padding:0;font-size:.88rem}
+  nav ul a{color:var(--muted)} nav ul a:hover{color:var(--accent)}
+
+  main{max-width:880px;margin:0 auto;padding:0 1.5rem 4rem}
+  section{padding-top:3rem;scroll-margin-top:3.5rem}
+  h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:1.6rem;margin:0 0 1.2rem;
+     padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
+
+  /* Hero */
+  .hero{display:grid;grid-template-columns:200px 1fr;gap:2.5rem;padding-top:3.5rem;align-items:start}
+  .avatar{width:200px;height:200px;border-radius:12px;object-fit:cover;background:var(--accent-soft);
+          display:flex;align-items:center;justify-content:center;font-family:Newsreader,serif;
+          font-size:4rem;color:var(--accent)}
+  .hero h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:2.5rem;line-height:1.1;margin:0 0 .3rem}
+  .hero .role{color:var(--muted);margin:0 0 1.1rem}
+  .hero p{margin:0 0 .9rem}
+  .links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+  .links a{font-size:.85rem;padding:.35rem .8rem;border:1px solid var(--rule);border-radius:999px;color:var(--fg)}
+  .links a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+  .interests{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+  .interests span{font-size:.8rem;background:var(--chip);padding:.2rem .65rem;border-radius:6px}
+
+  /* News */
+  .news{list-style:none;margin:0;padding:0}
+  .news li{display:grid;grid-template-columns:90px 1fr;gap:1rem;padding:.35rem 0}
+  .news time{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+
+  /* Publications */
+  .pub{display:grid;grid-template-columns:110px 1fr;gap:1.2rem;padding:1rem 0;border-bottom:1px dashed var(--rule)}
+  .pub:last-child{border-bottom:none}
+  .venue-tag{align-self:start;font-size:.75rem;font-weight:600;letter-spacing:.02em;text-align:center;
+             background:var(--accent-soft);color:var(--accent);padding:.3rem .4rem;border-radius:6px}
+  .pub .title{font-weight:600;margin:0 0 .2rem;line-height:1.4}
+  .pub .authors{margin:0;font-size:.92rem;color:var(--muted)}
+  .pub .authors b{color:var(--fg)}
+  .pub .venue{margin:.1rem 0 .4rem;font-size:.92rem;font-style:italic}
+  .pub .plinks a{font-size:.8rem;margin-right:.6rem}
+
+  /* Life */
+  #life p{margin:0 0 1.2rem}
+  .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+  .gallery figure{margin:0}
+  .gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block}
+  .gallery figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem}
+  .gallery .ph{aspect-ratio:4/5;border:1.5px dashed var(--rule);border-radius:10px;
+               display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem}
+
+  footer{max-width:880px;margin:0 auto;padding:2rem 1.5rem 3rem;color:var(--muted);font-size:.82rem;
+         border-top:1px solid var(--rule)}
+
+  @media (max-width:720px){
+    nav ul{display:none}
+    .hero{grid-template-columns:1fr;gap:1.5rem}
+    .avatar{width:140px;height:140px;font-size:3rem}
+    .hero h1{font-size:2rem}
+    .pub{grid-template-columns:1fr;gap:.5rem}
+    .venue-tag{justify-self:start}
+    .news li{grid-template-columns:1fr;gap:0}
+    .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <a class="brand" href="#">Fay Long</a>
+    <ul>
+      <li><a href="#news">News</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#life">Life</a></li>
+      <li><a href="cv.pdf">CV</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ===== About ===== -->
+  <section class="hero" id="about">
+    <!-- To use a photo: add photo.jpg to the repo and replace this div with
+         <img class="avatar" src="photo.jpg" alt="Yufei (Fay) Long"> -->
+    <div class="avatar" aria-hidden="true">FL</div>
+
+    <div>
+      <h1>Yufei (Fay) Long</h1>
+      <p class="role">M.S.E. in Computer Science · Johns Hopkins University</p>
+
+      <p>I am a master's student in Computer Science at Johns Hopkins University. My research focuses on
+      making AI systems <strong>reliable and trustworthy</strong> — from teaching LLMs to recognize when
+      they should abstain rather than hallucinate, to building <strong>agentic AI systems</strong> that
+      carry out scientific discovery reproducibly.</p>
+
+      <p>At JHU, I work with <strong>Prof. Gillian K. Hadfield</strong> on LLM reliability and alignment,
+      and with <strong>Prof. Jaafar El-Awady</strong> and <strong>Prof. Daniel Khashabi</strong> on
+      multi-agent systems for self-driving materials laboratories. Before JHU, I earned my B.Eng. in
+      Artificial Intelligence from South China University of Technology, where I worked on graph and
+      multi-source representation learning with <strong>Prof. Ye Liu</strong>, and built production
+      GenAI systems at HSBC Technology.</p>
+
+      <div class="interests">
+        <span>LLM calibration &amp; abstention</span>
+        <span>Agentic AI for science</span>
+        <span>Uncertainty quantification</span>
+        <span>Active learning</span>
+        <span>Graph representation learning</span>
+      </div>
+
+      <div class="links">
+        <a href="mailto:faylongworks@gmail.com">Email</a>
+        <a href="cv.pdf">CV</a>
+        <a href="https://www.linkedin.com/in/yufei-fay-long-47668a30a">LinkedIn</a>
+        <!-- Add more as needed, e.g.:
+        <a href="https://scholar.google.com/citations?user=XXXX">Google Scholar</a>
+        <a href="https://github.com/USERNAME">GitHub</a> -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== News ===== -->
+  <section id="news">
+    <h2>News</h2>
+    <ul class="news">
+      <li><time>Fall 2026</time><span>First-author poster accepted at the <strong>JHU DSAI Fall 2026 Symposium</strong>.</span></li>
+      <li><time>2026</time><span>Abstract on agentic active learning for self-driving labs accepted for presentation at <strong>TMS 2027</strong>.</span></li>
+      <li><time>2026</time><span><strong>I-CALM</strong> accepted at the EIML Workshop at <strong>ICML 2026</strong>.</span></li>
+      <li><time>Jun 2026</time><span>Joined the <strong>ICE-4-iMD Lab</strong> at the JHU Data Science and AI Institute.</span></li>
+      <li><time>Sep 2025</time><span>Started my M.S.E. in Computer Science at <strong>Johns Hopkins University</strong>.</span></li>
+      <li><time>2025</time><span>Received the <strong>Outstanding Undergraduate Thesis</strong> award at SCUT.</span></li>
+    </ul>
+  </section>
+
+  <!-- ===== Publications ===== -->
+  <section id="publications">
+    <h2>Publications &amp; Presentations</h2>
+
+    <div class="pub">
+      <div class="venue-tag">TMS 2027</div>
+      <div>
+        <p class="title">An Autonomous Agentic System Enabled by Harness Engineering for Active Learning in a Self-Driving Laboratory for Materials Spallation</p>
+        <p class="authors">J. Luo, <b>Y. Long</b>, C. Liu, E. Sponseller, C. Stiles, J. El-Awady</p>
+        <p class="venue">TMS 2027 Annual Meeting &amp; Exhibition (accepted for presentation)</p>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="venue-tag">ICML 2026<br>Workshop</div>
+      <div>
+        <p class="title">I-CALM: Incentivizing Confidence-Aware Abstention for LLM Selective Answering</p>
+        <p class="authors">H. Zong, B. Li, <b>Y. Long</b>, S. Chang, J. Wu, G. K. Hadfield</p>
+        <p class="venue">Workshop on Epistemic Intelligence in Machine Learning (EIML) at ICML 2026</p>
+        <div class="plinks"><a href="https://arxiv.org/abs/2604.03904">arXiv</a></div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="venue-tag">JCA 2025</div>
+      <div>
+        <p class="title">Multi-source Data Representation Learning Model Based on Tensorized Graph Convolutional Network and Contrastive Learning</p>
+        <p class="authors"><b>Y. Long</b>, Y. Mou, Y. Liu</p>
+        <p class="venue">Journal of Computer Applications, 45(5), 1372–1378, 2025</p>
+        <div class="plinks"><a href="https://doi.org/10.11772/j.issn.1001-9081.2024071001">DOI</a></div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="venue-tag">IWCMC 2024</div>
+      <div>
+        <p class="title">An Innovative Task Offloading Algorithm Based on Deep Reinforcement Learning in Computation Resource Network</p>
+        <p class="authors"><b>Y. Long</b>, Q. Zeng, Y. Zhuang, Q. Pan, H. Xiao</p>
+        <p class="venue">International Wireless Communications and Mobile Computing Conference (IWCMC 2024), IEEE</p>
+        <div class="plinks"><a href="https://doi.org/10.1109/IWCMC61514.2024.10592363">DOI</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Life ===== -->
+  <section id="life">
+    <h2>Beyond Research</h2>
+    <p>Outside the lab, I'm usually rock climbing. A few photos from the wall and the crag:</p>
+    <!-- To add a photo: put the image in a photos/ folder in the repo, then replace one
+         placeholder <figure> below with:
+         <figure><img src="photos/climb1.jpg" alt="Rock climbing" loading="lazy">
+           <figcaption>Where / when</figcaption></figure> -->
+    <div class="gallery">
+      <figure class="ph"><span>Photo coming soon</span></figure>
+      <figure class="ph"><span>Photo coming soon</span></figure>
+      <figure class="ph"><span>Photo coming soon</span></figure>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Yufei (Fay) Long · Last updated December 2026
+</footer>
+
+</body>
+</html>

@@ -9,8 +9,7 @@ Static academic homepage for GitHub Pages. No build step.
 4. After a minute or two, the site is live at `https://<your-username>.github.io`.
 
 ## Customize
-- **Photo:** add `photo.jpg` and replace the `<div class="avatar">FL</div>` line with
-  `<img class="avatar" src="photo.jpg" alt="Yufei (Fay) Long">`.
+- **Photo:** replace `photos/profile.jpg` (shown via `<img class="avatar" src="photos/profile.jpg">`).
 - **More links:** uncomment the Google Scholar / GitHub lines in the `.links` block.
 - **News:** add a new `<li>` at the top of the News list.
 - **CV:** overwrite `cv.pdf` with the newer version.

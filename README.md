@@ -9,7 +9,7 @@ Static academic homepage for GitHub Pages. No build step.
 4. After a minute or two, the site is live at `https://<your-username>.github.io`.
 
 ## Customize
-- **Photo:** replace `photos/profile.jpg` (shown via `<img class="avatar" src="photos/profile-cropped.jpg">`).
+- **Photo:** replace `photos/profile-cropped.jpg` (3:4 portrait; the uncropped original is `photos/profile.jpg`).
 - **More links:** uncomment the Google Scholar / GitHub lines in the `.links` block.
 - **News:** add a new `<li>` at the top of the News list.
 - **CV:** overwrite `cv.pdf` with the newer version.
